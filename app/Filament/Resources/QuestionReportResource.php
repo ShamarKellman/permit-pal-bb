@@ -21,11 +21,14 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use Override;
 
 class QuestionReportResource extends Resource
 {
+    #[Override]
     protected static ?string $model = QuestionReport::class;
 
+    #[Override]
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedFlag;
 
     public static function getNavigationBadge(): ?string
