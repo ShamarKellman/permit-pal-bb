@@ -8,6 +8,7 @@ use App\Actions\GenerateCategoryBreakdown;
 use App\Models\Question;
 use App\Models\TestResponse;
 use App\Models\TestSession;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\View\View;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Locked;
@@ -44,7 +45,7 @@ class TestResult extends Component
                 'responses.question.answers',
                 'responses.answer',
             ])
-            ->when(auth()->check(), fn (\Illuminate\Database\Eloquent\Builder $q) => $q->where('user_id', auth()->id()))
+            ->when(auth()->check(), fn (Builder $q) => $q->where('user_id', auth()->id()))
             ->find($sessionId);
         $this->session = $session;
     }
