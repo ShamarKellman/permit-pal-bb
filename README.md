@@ -4,11 +4,11 @@ Driving theory practice test app for the Barbados Highway Code exam.
 
 ## Stack
 
-- **Laravel 13** + PHP 8.4
+- **Laravel 13** + PHP 8.6
 - **Livewire 4** + **Flux UI 2** for reactive UI
 - **Filament 5** for admin panel
 - **Tailwind CSS 4**
-- **Pest 4** for testing
+- **Pest 5** for testing
 
 ## Features
 

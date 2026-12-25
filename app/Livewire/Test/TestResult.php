@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Livewire\Test;
 
 use App\Actions\GenerateCategoryBreakdown;
+use App\Models\Question;
 use App\Models\TestResponse;
 use App\Models\TestSession;
 use Illuminate\View\View;
@@ -57,8 +58,10 @@ class TestResult extends Component
         }
 
         $categoryNames = $this->session->responses
-            ->mapWithKeys(fn (TestResponse $response): array => [
-                $response->question?->category_id => $response->question?->category->name ?? 'Unknown',
+            ->map(fn (TestResponse $response): ?Question => $response->question)
+            ->filter()
+            ->mapWithKeys(fn (Question $question): array => [
+                $question->category_id => $question->category->name ?? 'Unknown',
             ]);
 
         $rawResponses = $this->session->responses
