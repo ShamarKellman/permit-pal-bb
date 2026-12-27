@@ -17,10 +17,15 @@ class Category extends Model
     /** @use HasFactory<CategoryFactory> */
     use HasFactory;
 
-    /** @var array<string, class-string> */
-    protected $casts = [
-        'icon' => Heroicon::class,
-    ];
+    /**
+     * @return array<string, class-string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'icon' => Heroicon::class,
+        ];
+    }
 
     /** @return array<int, string> */
     public static function validIconValues(): array

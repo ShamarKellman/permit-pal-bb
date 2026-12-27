@@ -6,7 +6,7 @@
     "keywords": ["laravel", "framework"],
     "license": "MIT",
     "require": {
-        "php": "^8.4",
+        "php": "^8.6",
         "deployer/deployer": "^8.0.5",
         "filament/filament": "^5.7.5",
         "laravel/fortify": "^1.37.3",

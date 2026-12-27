@@ -19,6 +19,12 @@ host('production')
     ->setPort((int) (getenv('DEPLOY_SSH_PORT') ?: 22))
     ->setDeployPath(getenv('DEPLOY_PATH') ?: '/var/www/bhc');
 
+$phpBinPath = getenv('DEPLOY_PHP_BIN_PATH');
+
+if (is_string($phpBinPath) && $phpBinPath !== '') {
+    set('bin/php', $phpBinPath);
+}
+
 set('shared_files', ['.env']);
 set('shared_dirs', ['storage']);
 set('writable_dirs', [

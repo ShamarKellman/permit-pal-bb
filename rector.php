@@ -23,6 +23,7 @@ return RectorConfig::configure()
         EloquentMagicMethodToQueryBuilderRector::class,
     ])
     ->withImportNames()
+    ->withPhpSets()
     ->withComposerBased(laravel: true)
     ->withSets([
         LaravelSetList::LARAVEL_130,

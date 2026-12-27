@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace App\Livewire\Test;
 
 use App\Actions\GenerateCategoryBreakdown;
+use App\Models\Question;
 use App\Models\TestResponse;
 use App\Models\TestSession;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\View\View;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Locked;
@@ -43,7 +45,7 @@ class TestResult extends Component
                 'responses.question.answers',
                 'responses.answer',
             ])
-            ->when(auth()->check(), fn (\Illuminate\Database\Eloquent\Builder $q) => $q->where('user_id', auth()->id()))
+            ->when(auth()->check(), fn (Builder $q) => $q->where('user_id', auth()->id()))
             ->find($sessionId);
         $this->session = $session;
     }
@@ -57,8 +59,10 @@ class TestResult extends Component
         }
 
         $categoryNames = $this->session->responses
-            ->mapWithKeys(fn (TestResponse $response): array => [
-                $response->question?->category_id => $response->question?->category->name ?? 'Unknown',
+            ->map(fn (TestResponse $response): ?Question => $response->question)
+            ->filter()
+            ->mapWithKeys(fn (Question $question): array => [
+                $question->category_id => $question->category->name ?? 'Unknown',
             ]);
 
         $rawResponses = $this->session->responses

@@ -7,9 +7,11 @@ namespace App\Filament\Resources\QuestionResource\Pages;
 use App\Filament\Resources\QuestionResource;
 use Filament\Actions\CreateAction;
 use Filament\Resources\Pages\ListRecords;
+use Override;
 
 class ListQuestions extends ListRecords
 {
+    #[Override]
     protected static string $resource = QuestionResource::class;
 
     protected function getHeaderActions(): array
